@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ian Tuboran — Web Developer</title>
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #060810; --bg2: #0c0f1a; --bg3: #111527;
+            --accent: #4FFFB0; --accent2: #00C9FF;
+            --text: #E8EDF5; --text-muted: #7B8BA8;
+            --border: rgba(75,255,176,0.12); --card: rgba(255,255,255,0.03);
+        }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+        body::before {
+            content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.4;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+        .cursor-glow { position: fixed; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(79,255,176,0.06) 0%, transparent 70%); pointer-events: none; transform: translate(-50%,-50%); transition: left .15s ease, top .15s ease; z-index: 1; }
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.5rem 4rem; display: flex; align-items: center; justify-content: space-between; backdrop-filter: blur(20px); background: rgba(6,8,16,0.7); border-bottom: 1px solid var(--border); transition: all .3s; }
+        .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--accent); text-decoration: none; }
+        .nav-logo span { color: var(--text); }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { font-family: 'Syne', sans-serif; font-size: .85rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color .2s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width .3s; }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover::after { width: 100%; }
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 0 4rem; position: relative; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(0,201,255,0.05) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 20% 80%, rgba(79,255,176,0.06) 0%, transparent 60%); }
+        .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(79,255,176,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(79,255,176,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+        .hero-content { position: relative; z-index: 2; max-width: 750px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(79,255,176,0.08); border: 1px solid rgba(79,255,176,0.2); border-radius: 100px; padding: .4rem 1rem; font-size: .8rem; font-family: 'Syne', sans-serif; font-weight: 500; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2rem; animation: fadeUp .8s ease both; }
+        .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse-dot 2s infinite; }
+        @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+        .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3.5rem,8vw,6.5rem); line-height: .95; letter-spacing: -.03em; margin-bottom: 1.5rem; animation: fadeUp .8s .1s ease both; }
+        .hero-name .accent { color: var(--accent); }
+        .hero-title { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--accent2); letter-spacing: .04em; margin-bottom: 1.5rem; animation: fadeUp .8s .2s ease both; }
+        .hero-desc { font-size: 1.05rem; line-height: 1.75; color: var(--text-muted); max-width: 520px; margin-bottom: 3rem; animation: fadeUp .8s .3s ease both; }
+        .hero-actions { display: flex; gap: 1rem; animation: fadeUp .8s .4s ease both; }
+        .btn-primary { display: inline-flex; align-items: center; gap: .5rem; background: var(--accent); color: var(--bg); padding: .85rem 2rem; border-radius: 8px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem; letter-spacing: .04em; text-decoration: none; transition: all .2s; border: none; cursor: pointer; }
+        .btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(79,255,176,.3); }
+        .btn-outline { display: inline-flex; align-items: center; gap: .5rem; background: transparent; color: var(--text); padding: .85rem 2rem; border-radius: 8px; font-family: 'Syne', sans-serif; font-weight: 600; font-size: .9rem; letter-spacing: .04em; text-decoration: none; border: 1px solid var(--border); transition: all .2s; cursor: pointer; }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+        .hero-photo { position: absolute; right: 4rem; top: 50%; transform: translateY(-50%); width: 320px; height: 400px; z-index: 2; animation: fadeLeft 1s .3s ease both; }
+        .hero-photo-frame { width: 100%; height: 100%; border-radius: 24px; background: var(--bg3); border: 1px solid var(--border); overflow: hidden; position: relative; } .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+        .hero-photo-frame::before { content: ''; position: absolute; inset: -1px; border-radius: 24px; background: linear-gradient(135deg, rgba(79,255,176,.3), transparent 50%, rgba(0,201,255,.2)); z-index: 1; pointer-events: none; }
+        .hero-photo-frame p { font-size: .9rem; margin-top: 1rem; font-family: 'Syne', sans-serif; }
+        section { padding: 6rem 4rem; }
+        .section-label { display: inline-flex; align-items: center; gap: .75rem; font-family: 'Syne', sans-serif; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+        .section-label::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+        .section-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem,4vw,3rem); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 1rem; }
+        .section-title .accent { color: var(--accent); }
+        #about { background: var(--bg2); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+        .about-text p { font-size: 1.05rem; line-height: 1.85; color: var(--text-muted); margin-bottom: 2rem; }
+        .about-highlights { list-style: none; display: flex; flex-direction: column; gap: .85rem; }
+        .about-highlights li { display: flex; align-items: center; gap: .75rem; font-size: .95rem; color: var(--text); }
+        .about-highlights li::before { content: '▸'; color: var(--accent); font-size: .8rem; flex-shrink: 0; }
+        .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; text-align: center; transition: all .3s; position: relative; overflow: hidden; }
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transition: transform .3s; }
+        .stat-card:hover { border-color: rgba(79,255,176,.3); transform: translateY(-4px); }
+        .stat-card:hover::before { transform: scaleX(1); }
+        .stat-number { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: .5rem; }
+        .stat-label { font-size: .85rem; color: var(--text-muted); font-family: 'Syne', sans-serif; font-weight: 500; letter-spacing: .04em; }
+        #skills { background: var(--bg); }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; transition: all .3s; }
+        .skill-card:hover { border-color: rgba(79,255,176,.25); background: rgba(79,255,176,.04); transform: translateY(-3px); }
+        .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .skill-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: .95rem; }
+        .skill-pct { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .85rem; color: var(--accent); }
+        .skill-bar { height: 4px; background: rgba(255,255,255,.06); border-radius: 100px; overflow: hidden; }
+        .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 100px; width: 0; transition: width 1.5s cubic-bezier(.4,0,.2,1); }
+        #certifications { background: var(--bg2); }
+        .certs-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(340px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+        .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; display: flex; gap: 1.5rem; align-items: flex-start; transition: all .3s; position: relative; overflow: hidden; }
+        .cert-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at top right, rgba(79,255,176,.06), transparent 70%); opacity: 0; transition: opacity .3s; }
+        .cert-card:hover { border-color: rgba(79,255,176,.3); transform: translateY(-4px); }
+        .cert-card:hover::after { opacity: 1; }
+        .cert-icon { width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; border: 1px solid var(--border); background: var(--bg3); }
+        .cert-info h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: .4rem; }
+        .cert-info p { font-size: .9rem; color: var(--text-muted); }
+        .cert-badge { display: inline-flex; align-items: center; gap: .4rem; margin-top: .75rem; background: rgba(79,255,176,.1); border: 1px solid rgba(79,255,176,.2); border-radius: 100px; padding: .25rem .75rem; font-size: .75rem; font-family: 'Syne', sans-serif; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+        #contact { background: var(--bg); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; margin-top: 3rem; }
+        .contact-info h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .contact-info p { color: var(--text-muted); line-height: 1.75; margin-bottom: 2.5rem; }
+        .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--text); transition: color .2s; }
+        .contact-link:hover { color: var(--accent); }
+        .contact-link-icon { width: 44px; height: 44px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; transition: all .2s; }
+        .contact-link:hover .contact-link-icon { background: rgba(79,255,176,.1); border-color: rgba(79,255,176,.3); color: var(--accent); }
+        .contact-link-text { font-size: .95rem; }
+        .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .form-group { display: flex; flex-direction: column; gap: .5rem; }
+        .form-label { font-family: 'Syne', sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+        .form-input { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1.2rem; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: .95rem; transition: border-color .2s, box-shadow .2s; outline: none; width: 100%; }
+        .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,255,176,.1); }
+        .form-input::placeholder { color: var(--text-muted); }
+        textarea.form-input { resize: vertical; min-height: 130px; }
+        .form-submit { display: inline-flex; align-items: center; gap: .6rem; background: var(--accent); color: var(--bg); padding: 1rem 2.5rem; border-radius: 10px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem; letter-spacing: .04em; border: none; cursor: pointer; transition: all .2s; align-self: flex-start; }
+        .form-submit:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(79,255,176,.3); }
+        .form-success { background: rgba(79,255,176,.1); border: 1px solid rgba(79,255,176,.3); border-radius: 10px; padding: 1rem 1.5rem; color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 500; display: none; }
+        footer { padding: 2.5rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--bg); }
+        footer p { color: var(--text-muted); font-size: .85rem; }
+        .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeLeft { from{opacity:0;transform:translate(40px,-50%)} to{opacity:1;transform:translate(0,-50%)} }
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 100px; }
+        @media (max-width: 900px) {
+            nav { padding: 1.2rem 2rem; } .nav-links { display: none; }
+            section { padding: 4rem 2rem; } .hero { padding: 0 2rem; } .hero-photo { display: none; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .form-row { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav id="navbar">
+    <a href="#" class="nav-logo">Home<span></span></a>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certs</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><span class="badge-dot"></span>Available for Freelance</div>
+        <h1 class="hero-name">Ian<br><span class="accent">Tuboran</span></h1>
+        <p class="hero-title">{{ hero.title }}</p>
+        <p class="hero-desc">{{ hero.description }}</p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
+            <a href="#about" class="btn-outline"><i class="fas fa-user"></i> About Me</a>
+        </div>
+    </div>
+    <div class="hero-photo">
+        <div class="hero-photo-frame">
+            <img src="{% static 'portfolio/images/ian.png' %}" alt="Ian Tuboran">
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="reveal">
+        <span class="section-label">Who I Am</span>
+        <h2 class="section-title">About <span class="accent">Me</span></h2>
+    </div>
+    <div class="about-grid">
+        <div class="about-text reveal">
+            <p>{{ about.description }}</p>
+            <ul class="about-highlights">
+                {% for h in about.highlights %}<li>{{ h }}</li>{% endfor %}
+            </ul>
+        </div>
+        <div class="about-stats reveal">
+            <div class="stat-card"><div class="stat-number">NORSU</div><div class="stat-label">University</div></div>
+            <div class="stat-card"><div class="stat-number">2+</div><div class="stat-label">Certifications</div></div>
+            <div class="stat-card"><div class="stat-number">PH</div><div class="stat-label">Based In</div></div>
+            <div class="stat-card"><div class="stat-number">100%</div><div class="stat-label">Dedication</div></div>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <div class="reveal">
+        <span class="section-label">Expertise</span>
+        <h2 class="section-title">My <span class="accent">Skills</span></h2>
+    </div>
+    <div class="skills-grid">
+        {% for skill in skills %}
+        <div class="skill-card reveal">
+            <div class="skill-header">
+                <span class="skill-name">{% if skill.name %}{{ skill.name }}{% else %}{{ skill }}{% endif %}</span>
+                <span class="skill-pct">{% if skill.percentage %}{{ skill.percentage }}{% endif %}%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-fill" data-width="{% if skill.percentage %}{{ skill.percentage }}{% else %}75{% endif %}"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="certifications">
+    <div class="reveal">
+        <span class="section-label">Credentials</span>
+        <h2 class="section-title">Certifications <span class="accent">&amp;</span> Training</h2>
+    </div>
+    <div class="certs-grid">
+        {% for cert in certifications %}
+        <div class="cert-card reveal">
+            <div class="cert-icon">{{ cert.icon }}</div>
+            <div class="cert-info">
+                <h3>{{ cert.title }}</h3>
+                <p>{{ cert.issuer }}</p>
+                <span class="cert-badge"><i class="fas fa-check-circle"></i> Completed</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="contact">
+    <div class="reveal">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Contact <span class="accent">Me</span></h2>
+    </div>
+    <div class="contact-grid">
+        <div class="contact-info reveal">
+            <h3>Let's work together</h3>
+            <p>Have a project in mind? Send me a message and I'll get back to you as soon as possible.</p>
+            <div class="contact-links">
+                <a href="mailto:{{ contact.email }}" class="contact-link">
+                    <div class="contact-link-icon"><i class="fas fa-envelope"></i></div>
+                    <span class="contact-link-text">{{ contact.email }}</span>
+                </a>
+                <a href="#" class="contact-link">
+                    <div class="contact-link-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <span class="contact-link-text">{{ contact.location }}</span>
+                </a>
+                <a href="https://{{ contact.github }}" target="_blank" class="contact-link">
+                    <div class="contact-link-icon"><i class="fab fa-github"></i></div>
+                    <span class="contact-link-text">{{ contact.github }}</span>
+                </a>
+            </div>
+        </div>
+        <div class="reveal">
+            <div class="form-success" id="formSuccess">✅ Your message has been sent! I'll get back to you soon.</div>
+            <form class="contact-form" id="contactForm" method="POST" action="{% url 'contact_submit' %}">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" name="name" class="form-input" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <input type="text" name="subject" class="form-input" placeholder="What's this about?" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea name="message" class="form-input" placeholder="Tell me about your project..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="form-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <span class="footer-logo">ian.</span>
+    <p>© 2026 Ian Tuboran · Negros Oriental, Philippines</p>
+    <p>Built with Django 🐍</p>
+</footer>
+
+<script>
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', e => { glow.style.left = e.clientX+'px'; glow.style.top = e.clientY+'px'; });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach((entry, i) => { if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 80); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Animate skill bars when section is visible
+    const skillSection = document.getElementById('skills');
+    const skillObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                document.querySelectorAll('.skill-fill').forEach(fill => {
+                    fill.style.width = fill.dataset.width + '%';
+                });
+            }
+        });
+    }, { threshold: 0.2 });
+    if (skillSection) skillObserver.observe(skillSection);
+
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').style.background = window.scrollY > 50 ? 'rgba(6,8,16,0.95)' : 'rgba(6,8,16,0.7)';
+    });
+
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const btn = form.querySelector('.form-submit');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        btn.disabled = true;
+        try {
+            const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: {'X-Requested-With': 'XMLHttpRequest'} });
+            const data = await res.json();
+            if (data.success) {
+                form.reset(); form.style.display = 'none';
+                document.getElementById('formSuccess').style.display = 'block';
+            } else {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+                btn.disabled = false;
+                alert('Please fill in all fields correctly.');
+            }
+        } catch(err) {
+            btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+            btn.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>
